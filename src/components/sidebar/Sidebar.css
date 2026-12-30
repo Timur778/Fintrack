@@ -1,0 +1,277 @@
+:root {
+  --color-background: #f8faf9;
+  --color-primary: #08764f;
+  --color-primary-dark: #075d43;
+  --color-primary-light: #dfefe6;
+  --color-text: #18352a;
+  --color-text-secondary: #687970;
+  --color-border: #e0e8e3;
+  --color-expense: #b45c59;
+}
+
+/* Sidebar container */
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--color-background);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* Brand */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 8px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-logo {
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--color-text);
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-top: 12px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 12px;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: #edf3ef;
+  color: var(--color-primary);
+}
+
+.sidebar-link.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+}
+
+/* Monthly overview */
+
+.sidebar-overview {
+  margin-top: auto;
+  padding: 16px;
+
+  background-color: #edf4ef;
+  border: 1px solid #dbe8df;
+  border-radius: 12px;
+}
+
+.overview-heading,
+.overview-income,
+.overview-expenses {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overview-heading {
+  margin-bottom: 16px;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.overview-income {
+  margin-bottom: 8px;
+
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.overview-expenses {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-expense);
+}
+
+.overview-progress {
+  height: 7px;
+  margin-top: 18px;
+
+  background-color: #d4e3d9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.overview-progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: 20px;
+}
+
+.overview-description {
+  margin: 10px 0 0;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .sidebar {
+    width: 80px;
+    padding: 24px 12px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0 0 24px;
+  }
+
+  .sidebar-brand-name,
+  .sidebar-nav-heading,
+  .sidebar-link-label,
+  .sidebar-overview {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .nav-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.sidebar-close {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: min(280px, 85vw);
+    height: 100dvh;
+
+    transform: translateX(-100%);
+    visibility: hidden;
+
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-close {
+    display: flex;
+    position: absolute;
+    top: 32px;
+    right: 16px;
+
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .sidebar-overview {
+    margin-top: auto;
+  }
+}
+
+.mobile-header,
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .main-content {
+    padding: 16px;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 16px 0;
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--color-border);
+
+    color: var(--color-primary-dark);
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    padding: 4px;
+
+    color: var(--color-primary-dark);
+    cursor: pointer;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 999;
+  }
+}
