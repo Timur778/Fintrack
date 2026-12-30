@@ -1,0 +1,74 @@
+.transaction-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  margin: 28px 0;
+}
+
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 14px;
+
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  color: var(--color-text-secondary);
+}
+
+.filter-search {
+  flex: 2;
+  min-width: 220px;
+}
+
+.filter-control svg {
+  flex-shrink: 0;
+}
+
+.filter-control input,
+.filter-control select {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  background-color: transparent;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  color: var(--color-text);
+}
+
+.filter-control input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.filter-control select {
+  cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767px) {
+  .transaction-filters {
+    gap: 10px;
+  }
+
+  .filter-search {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .filter-control {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,162 @@
+.transaction-table-container {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.transaction-table-scroll {
+  overflow-x: auto;
+}
+
+.transaction-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Table header */
+
+.transaction-table thead {
+  background-color: #f0f4f1;
+}
+
+.transaction-table th {
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* Table rows */
+
+.transaction-table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.transaction-row:hover {
+  background-color: #f8faf9;
+}
+
+.transaction-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+/* Description */
+
+.transaction-description {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.transaction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  background-color: #edf3ef;
+  border-radius: 9px;
+  color: var(--color-primary-dark);
+}
+
+/* Category and type badges */
+
+.category-badge,
+.type-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.category-badge {
+  background-color: #edf1ee;
+  color: #52685b;
+}
+
+.type-badge.income {
+  background-color: #e2f2e8;
+  color: var(--color-primary);
+}
+
+.type-badge.expense {
+  background-color: #f8e1e0;
+  color: var(--color-expense);
+}
+
+/* Transaction amount */
+
+.transaction-table .transaction-amount {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.transaction-table .transaction-amount.income {
+  color: var(--color-primary);
+}
+
+.transaction-table .transaction-amount.expense {
+  color: var(--color-expense);
+}
+
+.transaction-table th:nth-child(6) {
+  text-align: right;
+}
+
+/* Action buttons */
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transaction-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.transaction-edit {
+  color: var(--color-text-secondary);
+}
+
+.transaction-delete {
+  color: var(--color-expense);
+}
+
+.transaction-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.transaction-table .transaction-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
