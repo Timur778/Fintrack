@@ -17,6 +17,10 @@ function TransactionStats({ transactions }) {
     new Date(now.getFullYear(), now.getMonth() - 1, 1),
   );
 
+  const hasCurrentMonthTransactions = transactions.some((transaction) => {
+    return transaction.date.startsWith(currentMonth);
+  });
+
   function calculateTotal(month, type) {
     return transactions.reduce((acc, item) => {
       if (item.date.startsWith(month) && item.type === type) {
@@ -28,7 +32,7 @@ function TransactionStats({ transactions }) {
   }
 
   function calculatePercentageChange(current, previous) {
-    if (previous === 0) {
+    if (!hasCurrentMonthTransactions || previous === 0) {
       return null;
     }
 
